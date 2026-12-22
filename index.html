@@ -19,6 +19,26 @@
     html.dark .border-slate-200, html.dark .border-slate-300, html.dark .border-b { border-color: #1f2937 !important; }
     html.dark input, html.dark select, html.dark textarea { background-color: #0f172a !important; color: #f1f5f9 !important; border-color: #334155 !important; }
     html.dark #mobileBottomNav, html.dark #navDrawerPanel { background-color: #0f172a !important; border-color: #1f2937 !important; color: #e2e8f0 !important; }
+    /* অ্যাডমিন টপ বার */
+    #adminTopBar { background:#0f172a; border-bottom:1px solid #1e293b; color:#f8fafc; }
+    .atb-in { max-width:80rem; margin:0 auto; min-height:56px; padding:8px 16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+    .atb-brand { display:flex; align-items:center; gap:10px; }
+    .atb-logo { width:34px; height:34px; border-radius:10px; background:#4f46e5; display:grid; place-items:center; }
+    .atb-name { font-size:14px; font-weight:700; line-height:1.3; }
+    .atb-status { display:flex; align-items:center; gap:6px; font-size:11px; color:#94a3b8; }
+    .atb-status i { width:6px; height:6px; border-radius:50%; background:#34d399; }
+    .atb-actions { display:flex; align-items:center; gap:10px; }
+    .atb-seg { display:flex; gap:2px; padding:3px; background:#1e293b; border-radius:11px; }
+    .atb-seg button, #btnThemeToggle { display:flex; align-items:center; justify-content:center; gap:6px; height:32px; font-size:12px; font-weight:600; border-radius:8px; transition:background-color .15s,color .15s; }
+    .atb-seg button { padding:0 12px; color:#94a3b8; white-space:nowrap; }
+    .atb-seg button:hover { color:#fff; }
+    .atb-seg button[aria-pressed="true"] { background:#4f46e5; color:#fff; }
+    #btnThemeToggle { width:38px; height:38px; border:1px solid #334155; color:#cbd5e1; }
+    #btnThemeToggle:hover { background:#1e293b; color:#fff; }
+    #adminTopBar button:focus-visible { outline:2px solid #a5b4fc; outline-offset:2px; }
+    #adminTopBar svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+    #adminTopBar .i-sun, html.dark #adminTopBar .i-moon { display:none; }
+    html.dark #adminTopBar .i-sun { display:block; }
   </style>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"></script>
@@ -32,16 +52,25 @@ const ADMIN_EMAIL = "mdalihossain304@gmail.com";
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col antialiased">
 
   <!-- Top Preview Switcher -->
-  <div id="adminTopBar" style="display:none" class="bg-slate-950 text-white text-xs px-4 py-2 flex flex-wrap items-center justify-between gap-2">
-    <div class="flex items-center gap-2">
-      <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
-      <span class="font-medium">Haatori — অ্যাডমিন মোড</span>
-      <span class="text-slate-400 hidden sm:inline"></span>
-    </div>
-    <div class="flex items-center gap-2">
-      <button id="btnModeStore" class="px-3 py-1 rounded-md font-semibold bg-indigo-600 text-white transition">Storefront</button>
-      <button id="btnModeAdmin" class="px-3 py-1 rounded-md font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700 transition">Admin Dashboard</button>
-      <button id="btnThemeToggle" title="Toggle Dark / Light Mode" class="px-2.5 py-1 rounded-md font-semibold bg-slate-800 text-amber-300 hover:bg-slate-700 transition">🌙 Dark</button>
+  <div id="adminTopBar" style="display:none">
+    <div class="atb-in">
+      <div class="atb-brand">
+        <span class="atb-logo"><svg viewBox="0 0 24 24"><path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg></span>
+        <div>
+          <div class="atb-name">Haatori</div>
+          <div class="atb-status"><i></i>অ্যাডমিন মোড</div>
+        </div>
+      </div>
+      <div class="atb-actions">
+        <div class="atb-seg" role="group" aria-label="ভিউ বদলান">
+          <button id="btnModeStore" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M3 9h18M5 9v11h14V9M10 20v-6h4v6"/></svg>Storefront</button>
+          <button id="btnModeAdmin" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Dashboard</button>
+        </div>
+        <button id="btnThemeToggle" title="ডার্ক / লাইট মোড" aria-label="ডার্ক / লাইট মোড">
+          <svg class="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.500 4a8 8 0 1010.5 10.5z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M19 5l-1.500 1.500M6.500 17.500L5 19"/></svg>
+        </button>
+      </div>
     </div>
   </div>
 
@@ -308,12 +337,8 @@ function switchMode(mode) {
   state.mode = mode;
   document.getElementById('storeShell').classList.toggle('hidden', mode !== 'store');
   document.getElementById('adminShell').classList.toggle('hidden', mode !== 'admin');
-  document.getElementById('btnModeStore').className = mode === 'store'
-    ? 'px-3 py-1 rounded-md font-semibold bg-indigo-600 text-white transition'
-    : 'px-3 py-1 rounded-md font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700 transition';
-  document.getElementById('btnModeAdmin').className = mode === 'admin'
-    ? 'px-3 py-1 rounded-md font-semibold bg-indigo-600 text-white transition'
-    : 'px-3 py-1 rounded-md font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700 transition';
+  document.getElementById('btnModeStore').setAttribute('aria-pressed', mode === 'store');
+  document.getElementById('btnModeAdmin').setAttribute('aria-pressed', mode === 'admin');
   if (mode === 'store') renderStore();
   if (mode === 'admin') renderAdminShell();
 }
@@ -329,32 +354,32 @@ function productCardHTML(p) {
   const disc = p.comparePrice && p.comparePrice > p.price ? Math.round(((p.comparePrice - p.price) / p.comparePrice) * 100) : 0;
   const wished = state.wishlist.includes(p.id);
   return `
-    <div class="group bg-white border border-slate-200/90 rounded-2xl overflow-hidden hover:shadow-xl hover:border-indigo-200 transition-all duration-300 flex flex-col">
-      <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden">
+    <div class="group bg-white border border-slate-200/90 rounded-xl overflow-hidden hover:shadow-lg hover:border-indigo-200 transition-all duration-300 flex flex-col">
+      <div class="relative aspect-[5/4] bg-slate-100 overflow-hidden">
         <button onclick="openProduct(${p.id})" class="w-full h-full block">
           ${productThumbHTML(p, 'w-full h-full object-cover transition-transform duration-500 group-hover:scale-105')}
         </button>
-        <div class="absolute top-3 left-3 flex flex-col gap-1.5">
+        <div class="absolute top-2 left-2 flex flex-col gap-1.5">
           ${disc > 0 ? `<span class="bg-rose-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow-sm">-${disc}%</span>` : ''}
           ${p.stock <= 5 ? `<span class="bg-amber-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm">Only ${p.stock} left</span>` : ''}
         </div>
-        <button onclick="toggleWishlist(${p.id})" title="Wishlist" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 backdrop-blur shadow flex items-center justify-center hover:scale-110 transition ${wished ? 'text-rose-600' : 'text-slate-500'}">
+        <button onclick="toggleWishlist(${p.id})" title="Wishlist" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-white/90 backdrop-blur shadow flex items-center justify-center hover:scale-110 transition ${wished ? 'text-rose-600' : 'text-slate-500'}">
           <svg class="w-4 h-4" fill="${wished ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
         </button>
       </div>
-      <div class="p-4 flex-1 flex flex-col">
-        <div class="flex items-center justify-between text-xs text-slate-500">
+      <div class="p-2.5 sm:p-3 flex-1 flex flex-col">
+        <div class="flex items-center justify-between text-[11px] text-slate-500">
           <span class="font-medium">${p.category} · ${p.brand}</span>
           
         </div>
-        <button onclick="openProduct(${p.id})" class="text-left font-bold text-slate-900 group-hover:text-indigo-700 mt-1.5 leading-snug line-clamp-2 transition">${p.name}</button>
-        <p class="text-xs text-slate-500 mt-1 line-clamp-1">${p.desc}</p>
-        <div class="mt-auto pt-4 flex items-center justify-between gap-2 border-t border-slate-100 mt-3">
+        <button onclick="openProduct(${p.id})" class="text-left text-sm font-bold text-slate-900 group-hover:text-indigo-700 mt-1 leading-snug line-clamp-2 transition">${p.name}</button>
+        <p class="hidden sm:block text-xs text-slate-500 mt-0.5 line-clamp-1">${p.desc}</p>
+        <div class="mt-auto pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100">
           <div>
-            <span class="text-lg font-extrabold text-slate-900">${fmt(p.price)}</span>
+            <span class="text-base font-extrabold text-slate-900">${fmt(p.price)}</span>
             ${p.comparePrice ? `<span class="text-xs text-slate-400 line-through ml-1.5">${fmt(p.comparePrice)}</span>` : ''}
           </div>
-          <button onclick="addToCart(${p.id})" class="bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 shadow-sm">
+          <button onclick="addToCart(${p.id})" class="bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs font-semibold px-2.5 py-1.5 rounded-lg transition flex items-center gap-1.5 shadow-sm">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
             Add
           </button>
@@ -375,62 +400,61 @@ function renderStore() {
       ? Math.round(((spotProduct.comparePrice - spotProduct.price) / spotProduct.comparePrice) * 100) : 0;
 
     const spotlightHTML = state.heroSpotlightMode === 'custom'
-      ? `<div class="relative bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-5 shadow-2xl overflow-hidden">
+      ? `<div class="relative bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl p-3 shadow-2xl overflow-hidden">
           <div class="flex items-center justify-between mb-3">
             
             <span class="text-[11px] text-indigo-200 font-medium">Spotlight</span>
           </div>
           ${state.heroCustomImage ? `<div class="aspect-[16/10] rounded-2xl overflow-hidden mb-4 border border-white/10"><img src="${state.heroCustomImage}" alt="${state.heroCustomTitle}" class="w-full h-full object-cover"></div>` : `<div class="aspect-[16/10] rounded-2xl mb-4 bg-gradient-to-br from-indigo-500/40 to-fuchsia-500/30 border border-white/15 flex items-center justify-center p-6 text-center"><p class="text-2xl font-extrabold text-white leading-tight">${state.heroCustomTitle}</p></div>`}
-          <h3 class="text-xl font-extrabold text-white leading-snug">${state.heroCustomTitle}</h3>
+          <h3 class="text-base font-bold text-white leading-snug">${state.heroCustomTitle}</h3>
           <p class="text-sm text-slate-300 mt-1.5 mb-4">${state.heroCustomSubtitle}</p>
           <button onclick="goShop('')" class="w-full bg-white hover:bg-indigo-50 text-slate-900 font-bold py-2.5 rounded-xl text-sm transition shadow">Explore Offer →</button>
         </div>`
-      : `<div class="relative bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-4 sm:p-5 shadow-2xl">
-          <div class="flex items-center justify-between mb-3">
+      : `<div class="relative bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl p-3 shadow-2xl">
+          <div class="flex items-center justify-between mb-2">
             <span class="inline-flex items-center gap-1.5 bg-rose-500/90 text-white text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">🔥 Best Seller</span>
             ${spotDisc > 0 ? `<span class="bg-emerald-400/20 border border-emerald-300/30 text-emerald-200 text-xs font-bold px-2.5 py-0.5 rounded-full">Save ${spotDisc}%</span>` : ''}
           </div>
-          <button onclick="openProduct(${spotProduct.id})" class="block w-full aspect-[4/3] rounded-2xl overflow-hidden bg-slate-800 border border-white/10 group mb-4">
+          <button onclick="openProduct(${spotProduct.id})" class="block w-full aspect-[16/10] rounded-xl overflow-hidden bg-slate-800 border border-white/10 group mb-2.5">
             ${productThumbHTML(spotProduct, 'w-full h-full object-cover transition-transform duration-500 group-hover:scale-105')}
           </button>
           <div class="flex items-center justify-between text-xs text-indigo-200 mb-1">
             <span>${spotProduct.category} · ${spotProduct.brand}</span>
             
           </div>
-          <button onclick="openProduct(${spotProduct.id})" class="text-left text-lg font-extrabold text-white hover:text-indigo-200 transition line-clamp-1">${spotProduct.name}</button>
-          <div class="mt-3 flex items-center justify-between gap-3">
+          <button onclick="openProduct(${spotProduct.id})" class="text-left text-sm font-bold text-white hover:text-indigo-200 transition line-clamp-1">${spotProduct.name}</button>
+          <div class="mt-1.5 flex items-center justify-between gap-3">
             <div>
-              <span class="text-2xl font-extrabold text-white">${fmt(spotProduct.price)}</span>
+              <span class="text-lg font-extrabold text-white">${fmt(spotProduct.price)}</span>
               ${spotProduct.comparePrice ? `<span class="text-xs text-slate-400 line-through ml-1.5">${fmt(spotProduct.comparePrice)}</span>` : ''}
             </div>
-            <button onclick="addToCart(${spotProduct.id})" class="bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition shadow-lg">Quick Add +</button>
+            <button onclick="addToCart(${spotProduct.id})" class="bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-bold px-3 py-2 rounded-lg transition shadow-lg">Quick Add +</button>
           </div>
-          <div class="flex items-center justify-center gap-1.5 mt-4">
+          <div class="flex items-center justify-center gap-1.5 mt-2.5">
             ${state.products.slice(0, 4).map(p => `<button onclick="state.heroProductId=${p.id};state.heroSpotlightMode='product';renderStore()" title="${p.name}" class="h-1.5 rounded-full transition-all ${p.id===spotProduct.id ? 'w-6 bg-white' : 'w-1.5 bg-white/35 hover:bg-white/60'}"></button>`).join('')}
           </div>
         </div>`;
 
     el.innerHTML = `
       <div class="fade-in">
-        <section class="relative bg-slate-950 text-white py-12 sm:py-16 px-4 overflow-hidden">
+        <section class="relative bg-slate-950 text-white py-6 sm:py-8 px-4 sm:px-6 overflow-hidden">
           <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 bg-indigo-600/25 rounded-full blur-3xl"></div>
           <div class="pointer-events-none absolute -bottom-24 -left-24 w-80 h-80 bg-sky-500/15 rounded-full blur-3xl"></div>
 
-          <div class="relative max-w-7xl mx-auto grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div class="relative max-w-6xl mx-auto grid lg:grid-cols-12 gap-6 lg:gap-8 items-center">
             <div class="lg:col-span-7">
-              <span class="inline-flex items-center gap-2 bg-white/10 border border-white/15 text-indigo-200 text-xs font-semibold px-3.5 py-1.5 rounded-full mb-5">
+              <span class="inline-flex items-center gap-2 bg-white/10 border border-white/15 text-indigo-200 text-xs font-semibold px-3.5 py-1.5 rounded-full mb-3">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                 NEW SEASON COLLECTION · 2026
               </span>
-              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] mb-5">
+              <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-3">
                 Everything You Need,<br class="hidden sm:inline"> <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 via-sky-200 to-white">Delivered Fast.</span>
               </h1>
-              <p class="text-slate-300 text-base sm:text-lg max-w-xl leading-relaxed mb-7">
+              <p class="text-slate-300 text-sm sm:text-base max-w-lg leading-relaxed mb-5">
                 Curated electronics, fashion, and lifestyle essentials backed by verified quality, 7-day easy returns, and Cash on Delivery across Bangladesh.
               </p>
-              <div class="flex flex-wrap items-center gap-3 mb-6">
-                <button onclick="goShop('')" class="bg-white text-slate-900 font-bold px-7 py-3.5 rounded-xl hover:bg-indigo-50 transition shadow-xl">Shop Collection →</button>
-                <button onclick="switchMode('admin')" class="bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold px-5 py-3.5 rounded-xl transition">Manage Spotlight</button>
+              <div class="flex flex-wrap items-center gap-3 mb-4">
+                <button onclick="goShop('')" class="bg-white text-slate-900 font-bold px-5 py-2.5 text-sm rounded-xl hover:bg-indigo-50 transition shadow-xl">Shop Collection →</button>
               </div>
               <div class="inline-flex items-center gap-2 text-xs text-slate-300 bg-white/5 border border-white/10 px-3.5 py-2 rounded-xl">
                 <span>First order offer:</span>
@@ -438,7 +462,7 @@ function renderStore() {
                 <span class="text-slate-400">· 10% off ৳1,000+</span>
               </div>
             </div>
-            <div class="lg:col-span-5">
+            <div class="lg:col-span-5 w-full max-w-xs mx-auto lg:mr-0">
               ${spotlightHTML}
             </div>
           </div>
@@ -497,7 +521,7 @@ function renderStore() {
             </div>
             <button onclick="goShop('')" class="text-sm font-semibold text-indigo-600 hover:underline">View all catalog →</button>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
             ${featured.map(productCardHTML).join('')}
           </div>
         </section>
@@ -529,8 +553,8 @@ function renderStore() {
           <button onclick="applyShopFilters()" class="w-full bg-indigo-600 text-white py-2.5 rounded-xl font-semibold hover:bg-indigo-700">Apply Filters</button>
         </aside>
         <div class="lg:col-span-3">
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            ${list.length ? list.map(productCardHTML).join('') : '<div class="col-span-3 bg-white border rounded-2xl p-10 text-center text-slate-500">No products match your filter.</div>'}
+          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+            ${list.length ? list.map(productCardHTML).join('') : '<div class="col-span-full bg-white border rounded-2xl p-10 text-center text-slate-500">No products match your filter.</div>'}
           </div>
         </div>
       </div>`;
@@ -539,7 +563,7 @@ function renderStore() {
     el.innerHTML = `
       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 fade-in">
         <h1 class="text-2xl font-extrabold mb-6">Saved Wishlist (${items.length})</h1>
-        ${items.length ? `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">${items.map(productCardHTML).join('')}</div>` : `<div class="bg-white border rounded-2xl p-12 text-center text-slate-500">No saved products yet. Tap the heart icon on any item to save it.</div>`}
+        ${items.length ? `<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">${items.map(productCardHTML).join('')}</div>` : `<div class="bg-white border rounded-2xl p-12 text-center text-slate-500">No saved products yet. Tap the heart icon on any item to save it.</div>`}
       </div>`;
   } else if (state.storeView === 'product') {
     const p = state.products.find(x => x.id === state.selectedProductId);
@@ -638,10 +662,19 @@ function renderStore() {
             <textarea id="coAddr" required rows="2" placeholder="Full Address" class="w-full border rounded-lg px-3 py-2 text-sm"></textarea>
             <h2 class="font-bold text-lg pt-2">Payment Method</h2>
             <div class="grid sm:grid-cols-2 gap-2 text-sm">
-              ${[['cod','Cash on Delivery']].map(([v,l],i) => `
+              ${[['cod','Cash on Delivery'], ...payMethods()].map(([v,l],i) => `
                 <label class="border rounded-xl p-3 flex items-center gap-2 cursor-pointer hover:border-indigo-500">
                   <input type="radio" name="coPay" value="${v}" ${i===0?'checked':''}> ${l}
                 </label>`).join('')}
+            </div>
+            <div id="payBox" class="hidden border border-indigo-200 rounded-xl p-4 space-y-3 text-sm">
+              <select id="coPayType" class="w-full border rounded-lg px-3 py-2 text-sm">
+                <option value="full">সম্পূর্ণ টাকা অগ্রিম দেব</option>
+                <option value="delivery">শুধু ডেলিভারি চার্জ অগ্রিম দেব</option>
+              </select>
+              <p id="payHelp"></p>
+              <input id="coSender" inputmode="numeric" class="w-full border rounded-lg px-3 py-2 text-sm">
+              <input id="coTrx" placeholder="Transaction ID (TrxID)" class="w-full border rounded-lg px-3 py-2 text-sm">
             </div>
           </div>
           <div class="bg-white border rounded-2xl p-6 h-fit space-y-3 text-sm">
@@ -655,6 +688,22 @@ function renderStore() {
           </div>
         </form>
       </div>`;
+
+    const updatePay = () => {
+      const m = document.querySelector('input[name="coPay"]:checked').value, online = m !== 'cod';
+      const $ = id => document.getElementById(id);
+      $('payBox').classList.toggle('hidden', !online);
+      $('coSender').required = $('coTrx').required = online;
+      if (!online) return;
+      const ship = $('coZone').value === 'inside_dhaka' ? state.shippingInside : state.shippingOutside;
+      const amount = $('coPayType').value === 'full' ? sub - disc + ship : ship;
+      const card = m === 'card';
+      $('payHelp').innerHTML = card
+        ? `<a href="${esc(state.payCardLink)}" target="_blank" rel="noopener" class="font-bold text-indigo-600 underline">এই লিংকে কার্ড দিয়ে ${fmt(amount)} পে করুন</a>, তারপর নিচে তথ্য দিন।`
+        : `<strong>${esc(state[PAY[m][1]])}</strong> নম্বরে <strong>${fmt(amount)}</strong> Send Money করুন, তারপর নিচে তথ্য দিন।`;
+      $('coSender').placeholder = card ? 'আপনার মোবাইল নম্বর' : 'যে নম্বর থেকে টাকা পাঠিয়েছেন';
+    };
+    document.querySelectorAll('input[name="coPay"], #coPayType, #coZone').forEach(x => x.addEventListener('change', updatePay));
 
     document.getElementById('coZone').addEventListener('change', (e) => {
       const ship = e.target.value === 'inside_dhaka' ? state.shippingInside : state.shippingOutside;
@@ -674,6 +723,12 @@ function renderStore() {
         phone: document.getElementById('coPhone').value,
         method,
         paymentStatus: 'unpaid',
+        ...(method === 'cod' ? {} : {
+          payType: document.getElementById('coPayType').value,
+          advance: document.getElementById('coPayType').value === 'full' ? sub - disc + ship : ship,
+          payNumber: document.getElementById('coSender').value.trim(),
+          trxId: document.getElementById('coTrx').value.trim()
+        }),
         address: document.getElementById('coAddr').value + ', ' + document.getElementById('coCity').value,
         lines: state.cart.map(i => ({ id: i.productId, qty: i.qty })),
         status: 'pending',
@@ -735,6 +790,35 @@ function applyCoupon() {
     showToast('Use WELCOME10 on orders of ৳1,000+');
   }
   renderStore();
+}
+
+/* PAYMENT & DISCOUNT */
+const PAY = { bkash: ['বিকাশ','payBkash'], nagad: ['নগদ','payNagad'], rocket: ['রকেট','payRocket'], upay: ['উপায়','payUpay'], card: ['কার্ড','payCardLink'] };
+function payMethods() { return Object.entries(PAY).filter(([, [, key]]) => state[key]).map(([v, [label]]) => [v, label]); }
+function setDiscount(list, pct) {
+  list.forEach(p => {
+    const base = p.comparePrice > p.price ? p.comparePrice : p.price;
+    p.price = Math.round(base * (1 - pct / 100));
+    p.comparePrice = pct > 0 ? base : null;
+  });
+}
+function applyDiscount(list, value) {
+  const pct = Number(value);
+  if (value === '' || !(pct >= 0 && pct <= 90)) return showToast('০ থেকে ৯০ এর মধ্যে % লিখুন');
+  setDiscount(list, pct);
+  renderAdminTab();
+  showToast(`${list.length}টি প্রোডাক্টে ${pct}% ডিসকাউন্ট`);
+}
+function rowDiscount(id) { applyDiscount(state.products.filter(p => p.id === id), document.getElementById('d' + id).value); }
+function bulkDiscount() {
+  const cat = document.getElementById('bulkCat').value;
+  applyDiscount(state.products.filter(p => !cat || p.category === cat), document.getElementById('bulkPct').value);
+}
+function verifyPayment(idx) {
+  const o = state.orders[idx];
+  o.paymentStatus = o.payType === 'full' ? 'paid' : 'partial';
+  if (useCloud) db.collection('orders').doc(o.number).update({ paymentStatus: o.paymentStatus }).catch(err => showToast('সেভ হয়নি: ' + err.code));
+  renderAdminTab();
 }
 
 /* ADMIN DASHBOARD */
@@ -822,7 +906,7 @@ function renderAdminTab() {
                 <td class="p-3 font-mono font-medium">${o.number}</td>
                 <td>${o.customer}<br><span class="text-xs text-slate-400">${o.phone}</span></td>
                 <td class="text-xs text-slate-600 max-w-xs">${o.items}</td>
-                <td class="uppercase text-xs">${o.method} · ${o.paymentStatus}</td>
+                <td class="text-xs"><span class="uppercase">${o.method} · ${o.paymentStatus}</span>${o.trxId ? `<br>TrxID: <strong>${o.trxId}</strong><br>${o.payNumber} · ${fmt(o.advance)}` : ''}${o.trxId && o.paymentStatus === 'unpaid' ? `<br><button onclick="verifyPayment(${idx})" class="mt-1 text-emerald-600 font-semibold underline">টাকা পেয়েছি</button>` : ''}</td>
                 <td class="font-semibold">${fmt(o.total)}</td>
                 <td class="p-3">
                   <select onchange="updateOrderStatus(${idx}, this.value)" class="border rounded-lg px-2 py-1 text-xs">
@@ -882,8 +966,15 @@ function renderAdminTab() {
         </form>
 
         <div class="lg:col-span-2 bg-white border border-slate-200 rounded-2xl p-5 overflow-x-auto">
+          <div class="flex flex-wrap items-center gap-2 mb-4 text-sm">
+            <span class="font-bold">ডিসকাউন্ট দিন:</span>
+            <select id="bulkCat" class="border rounded-lg px-2 py-1.5"><option value="">সব প্রোডাক্ট</option>${['Electronics','Fashion','Home & Living','Accessories'].map(c => `<option>${c}</option>`).join('')}</select>
+            <input id="bulkPct" type="number" min="0" max="90" placeholder="%" class="border rounded-lg px-2 py-1.5 w-20">
+            <button type="button" onclick="bulkDiscount()" class="bg-indigo-600 text-white px-3 py-1.5 rounded-lg font-semibold">Apply</button>
+            <span class="text-xs text-slate-500">০ দিলে ডিসকাউন্ট উঠে যাবে</span>
+          </div>
           <table class="w-full text-sm text-left">
-            <thead class="border-b text-slate-500"><tr><th class="py-2">Product</th><th>SKU</th><th>Price</th><th>Stock</th><th class="text-right">Action</th></tr></thead>
+            <thead class="border-b text-slate-500"><tr><th class="py-2">Product</th><th>SKU</th><th>Price</th><th>Discount %</th><th>Stock</th><th class="text-right">Action</th></tr></thead>
             <tbody>
               ${state.products.map(p => `
                 <tr class="border-b hover:bg-slate-50/60">
@@ -898,6 +989,7 @@ function renderAdminTab() {
                   </td>
                   <td class="font-mono text-xs">${p.sku}</td>
                   <td class="font-semibold">${fmt(p.price)}</td>
+                  <td class="whitespace-nowrap"><input id="d${p.id}" type="number" min="0" max="90" value="${p.comparePrice > p.price ? Math.round((1 - p.price / p.comparePrice) * 100) : 0}" class="border rounded-lg px-2 py-1 w-16 text-xs"> <button type="button" onclick="rowDiscount(${p.id})" class="text-xs font-semibold text-emerald-600 hover:underline">দিন</button></td>
                   <td>${p.stock <= 5 ? `<span class="text-rose-600 font-bold">${p.stock}</span>` : p.stock}</td>
                   <td class="text-right space-x-2 whitespace-nowrap">
                     <button onclick="startEditProduct(${p.id})" class="text-xs font-semibold text-indigo-600 hover:underline">Edit</button>
@@ -943,7 +1035,7 @@ function renderAdminTab() {
         price: Number(document.getElementById('npPrice').value),
         comparePrice: document.getElementById('npCompare').value ? Number(document.getElementById('npCompare').value) : null,
         stock: Number(document.getElementById('npStock').value),
-        desc: document.getElementById('npDesc').value.trim() || 'Quality product added via Admin Dashboard.',
+        desc: document.getElementById('npDesc').value.trim() || 'Quality product from our collection.',
         image: finalImage,
         featured: true,
         rating: editing ? editing.rating : 5.0,
@@ -970,6 +1062,8 @@ function renderAdminTab() {
             <div><label class="block text-sm font-medium mb-1">Inside Dhaka (৳)</label><input id="stIn" type="number" value="${state.shippingInside}" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
             <div><label class="block text-sm font-medium mb-1">Outside Dhaka (৳)</label><input id="stOut" type="number" value="${state.shippingOutside}" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
           </div>
+          <h3 class="font-bold text-sm pt-2">পেমেন্ট নম্বর (খালি রাখলে কাস্টমার দেখবে না)</h3>
+          ${Object.values(PAY).map(([label, key]) => `<div><label class="block text-sm font-medium mb-1">${label}</label><input id="${key}" value="${esc(state[key] || '')}" placeholder="${key === 'payCardLink' ? 'https:// পেমেন্ট গেটওয়ে লিংক' : '01XXXXXXXXX'}" class="w-full border rounded-lg px-3 py-2 text-sm"></div>`).join('')}
           <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl font-semibold text-sm">Save Store Settings</button>
         </form>
 
@@ -1008,6 +1102,8 @@ function renderAdminTab() {
       state.storeName = document.getElementById('stName').value;
       state.shippingInside = Number(document.getElementById('stIn').value);
       state.shippingOutside = Number(document.getElementById('stOut').value);
+      Object.values(PAY).forEach(([, key]) => state[key] = document.getElementById(key).value.trim());
+      if (state.payCardLink && !state.payCardLink.startsWith('https://')) { state.payCardLink = ''; showToast('কার্ড লিংক https:// দিয়ে শুরু হতে হবে'); renderAdminTab(); return; }
       showToast('Store settings updated!');
     });
 
@@ -1065,7 +1161,7 @@ document.getElementById('headerSearch').addEventListener('keydown', (e) => {
   }
 });
 document.getElementById('adminBackStore').addEventListener('click', () => switchMode('store'));
-document.getElementById('adminLogout').addEventListener('click', () => signOutAdmin());
+document.getElementById('adminLogout').addEventListener('click', () => { signOutAdmin(); switchMode('store'); });
 document.querySelectorAll('.admin-tab, .admin-tab-m').forEach(btn => {
   btn.addEventListener('click', () => { state.adminTab = btn.dataset.adminTab; renderAdminTab(); });
 });
@@ -1073,8 +1169,6 @@ document.querySelectorAll('.admin-tab, .admin-tab-m').forEach(btn => {
 /* THEME (DARK / LIGHT) */
 function applyTheme(isDark) {
   document.documentElement.classList.toggle('dark', isDark);
-  const btn = document.getElementById('btnThemeToggle');
-  if (btn) btn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
   try { localStorage.setItem('amarshop_dark', isDark ? '1' : '0'); } catch (_) {}
 }
 function toggleTheme() {
@@ -1089,7 +1183,7 @@ document.getElementById('btnThemeToggle').addEventListener('click', toggleTheme)
 /* ===== DATA SYNC ===== */
 const useCloud = !!FIREBASE_CONFIG.apiKey;
 let db, auth, ready = !useCloud, seen = {}, unsubOrders, cfgExists = null, prodEmpty = null;
-const CFG = ['storeName','shippingInside','shippingOutside','heroSpotlightMode','heroProductId','heroCustomBadge','heroCustomTitle','heroCustomSubtitle','heroCustomImage'];
+const CFG = ['payBkash','payNagad','payRocket','payUpay','payCardLink','storeName','shippingInside','shippingOutside','heroSpotlightMode','heroProductId','heroCustomBadge','heroCustomTitle','heroCustomSubtitle','heroCustomImage'];
 const KEY = 'amarshop_data';
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 function lastMonths() {
@@ -1156,8 +1250,8 @@ function updateOrderStatus(idx, status) {
 }
 function cleanOrder(d) {
   const x = d.data(), o = { number: esc(d.id), total: Number(x.total) || 0, stockDone: !!x.stockDone,
-    lines: Array.isArray(x.lines) ? x.lines : [] };
-  ['customer','phone','method','paymentStatus','status','date','items','address'].forEach(k => o[k] = esc(x[k]));
+    lines: Array.isArray(x.lines) ? x.lines : [], advance: Number(x.advance) || 0 };
+  ['customer','phone','method','paymentStatus','status','date','items','address','payType','payNumber','trxId'].forEach(k => o[k] = esc(x[k]));
   o.items += '<br>' + o.address;
   return o;
 }
@@ -1266,12 +1360,8 @@ function restoreFromSnapshot(snap) {
 
   document.getElementById('storeShell').classList.toggle('hidden', state.mode !== 'store');
   document.getElementById('adminShell').classList.toggle('hidden', state.mode !== 'admin');
-  document.getElementById('btnModeStore').className = state.mode === 'store'
-    ? 'px-3 py-1 rounded-md font-semibold bg-indigo-600 text-white transition'
-    : 'px-3 py-1 rounded-md font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700 transition';
-  document.getElementById('btnModeAdmin').className = state.mode === 'admin'
-    ? 'px-3 py-1 rounded-md font-semibold bg-indigo-600 text-white transition'
-    : 'px-3 py-1 rounded-md font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700 transition';
+  document.getElementById('btnModeStore').setAttribute('aria-pressed', state.mode === 'store');
+  document.getElementById('btnModeAdmin').setAttribute('aria-pressed', state.mode === 'admin');
 
   if (state.mode === 'store') {
     renderStore();
